@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "agent-guardrail-mcp",
+  "title": "AgentGuard MCP: Prompt Injection, PII & Schema Guardrail",
+  "description": "Deterministic zero-LLM security & contract guardrail MCP server for AI agents. Scans untrusted text for prompt injection, MCP tool poisoning & Unicode smuggling; redacts PII/secrets with Luhn, IBAN & CN ID checksums; audits JSON Schema outputs.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-mcp-standby"
+  },
+  "usesStandbyMode": true,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

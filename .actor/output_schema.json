@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AgentGuard MCP Output",
+  "description": "Deterministic prompt-injection scan, PII/secret redaction, JSON Schema contract audit, and full guardrail gate verdicts.",
+  "properties": {
+    "auditReport": {
+      "type": "string",
+      "title": "Guardrail Audit Report (Key-Value OUTPUT)",
+      "description": "Complete structured JSON guardrail report stored under the OUTPUT record.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "datasetItems": {
+      "type": "string",
+      "title": "Guardrail Audit Dataset",
+      "description": "Structured guardrail verdict items stored in the default dataset.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    }
+  }
+}

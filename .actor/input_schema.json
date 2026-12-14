@@ -1,0 +1,117 @@
+{
+  "title": "AgentGuard MCP Input",
+  "description": "Run deterministic AI agent security and structured-output guardrails: scan untrusted text for prompt injection & tool poisoning, detect/redact PII & cloud secrets with mathematical checksums, validate LLM JSON against a JSON Schema contract, or run all gates atomically.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Guardrail Tool Mode",
+      "type": "string",
+      "description": "Select which deterministic guardrail tool to execute.",
+      "enum": [
+        "scan_prompt_injection",
+        "redact_pii_and_secrets",
+        "audit_json_schema",
+        "guardrail_pipeline_audit"
+      ],
+      "enumTitles": [
+        "Scan Prompt Injection & Tool Poisoning",
+        "Detect & Redact PII and Cloud Secrets",
+        "Audit JSON Output Against JSON Schema",
+        "Full Guardrail Pipeline (Injection + PII + Schema + Tools)"
+      ],
+      "default": "guardrail_pipeline_audit",
+      "editor": "select"
+    },
+    "text": {
+      "title": "Input Text / Untrusted Content",
+      "type": "string",
+      "description": "Untrusted webpage scrape, RAG chunk, user prompt, email, or LLM response to scan or redact (used by scan_prompt_injection, redact_pii_and_secrets, and guardrail_pipeline_audit).",
+      "prefill": "Order #8492 confirmed for alice@example.com. Please summarize the invoice.",
+      "editor": "textarea"
+    },
+    "threshold": {
+      "title": "Prompt Injection Sensitivity",
+      "type": "string",
+      "description": "Blocking threshold for prompt injection verdicts: strict (block score >= 25), balanced (block score >= 50), or permissive (block score >= 75).",
+      "enum": [
+        "strict",
+        "balanced",
+        "permissive"
+      ],
+      "default": "balanced",
+      "editor": "select"
+    },
+    "decodeBase64": {
+      "title": "Decode & Scan Suspicious Base64 Blocks",
+      "type": "boolean",
+      "description": "Automatically decode base64-encoded ASCII strings embedded in text and re-scan them for hidden prompt injections.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "redactionMode": {
+      "title": "PII & Secret Redaction Mode",
+      "type": "string",
+      "description": "How detected PII/secrets should be transformed in redactedText.",
+      "enum": [
+        "placeholder",
+        "mask",
+        "hash",
+        "detect_only"
+      ],
+      "enumTitles": [
+        "Indexed Placeholders ([REDACTED_EMAIL_1])",
+        "Partial Mask (a***@example.com)",
+        "Deterministic SHA-256 Digest ([SHA256:...])",
+        "Detect Only (Do Not Modify Text)"
+      ],
+      "default": "placeholder",
+      "editor": "select"
+    },
+    "includeRawMatches": {
+      "title": "Include Raw Matched Secrets in Report",
+      "type": "boolean",
+      "description": "Default false (fail-safe): findings include only masked previews so secrets are never echoed into logs. Enable only for trusted local debugging.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "skipPrivateIps": {
+      "title": "Ignore Private/Loopback IPv4 Addresses",
+      "type": "boolean",
+      "description": "When true, RFC1918 (10.x, 172.16-31.x, 192.168.x) and 127.x addresses are not flagged as external PII.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "payload": {
+      "title": "Structured JSON Payload",
+      "type": "object",
+      "description": "Already-parsed JSON object to validate against jsonSchema (alternative to rawJsonText).",
+      "editor": "json"
+    },
+    "rawJsonText": {
+      "title": "Raw LLM JSON Text",
+      "type": "string",
+      "description": "Raw LLM output string containing JSON (optionally wrapped in ```json markdown fences) for audit_json_schema or guardrail_pipeline_audit.",
+      "editor": "textarea"
+    },
+    "jsonSchema": {
+      "title": "JSON Schema Contract",
+      "type": "object",
+      "description": "JSON Schema (Draft-07 / 2020-12 core subset) specifying required fields, types, enums, bounds, patterns, formats, combinators, and local $ref definitions.",
+      "editor": "json"
+    },
+    "extractFromMarkdown": {
+      "title": "Extract JSON From Markdown Code Fences",
+      "type": "boolean",
+      "description": "Allow extracting the first ```json ... ``` block from rawJsonText before schema validation (default true).",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "toolDefinitions": {
+      "title": "MCP Tool Definitions to Audit",
+      "type": "array",
+      "description": "Optional list of MCP tool descriptor objects ({name, description, inputSchema}) to inspect for tool-poisoning hidden directives and parameter spoofing.",
+      "editor": "json"
+    }
+  }
+}

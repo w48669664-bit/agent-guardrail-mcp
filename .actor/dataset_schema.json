@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Guardrail Audit Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "verdict",
+          "riskScore",
+          "findingsCount",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Guardrail Tool", "format": "text" },
+          "verdict": { "label": "Verdict", "format": "text" },
+          "riskScore": { "label": "Risk Score (0-100)", "format": "number" },
+          "findingsCount": { "label": "Findings", "format": "number" },
+          "summary": { "label": "Audit Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}

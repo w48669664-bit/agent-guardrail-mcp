@@ -1,0 +1,27 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Start",
+    "eventDescription": "Charged once per batch Actor run initialization (not charged per Standby MCP tool call).",
+    "eventPriceUsd": 0.001
+  },
+  "prompt-injection-scan": {
+    "eventTitle": "Prompt Injection & Tool Poisoning Scan",
+    "eventDescription": "Deterministic multi-layer scan for direct/indirect prompt injection, base64 smuggling, Unicode steganography, and MCP tool poisoning.",
+    "eventPriceUsd": 0.002
+  },
+  "pii-secret-redact": {
+    "eventTitle": "PII & Cloud Secret Redaction",
+    "eventDescription": "Checksum-verified PII (Luhn cards, IBAN Mod-97, CN GB 11643-1999 IDs, SSN, email/phone) and cloud API key detection & redaction.",
+    "eventPriceUsd": 0.002
+  },
+  "json-schema-audit": {
+    "eventTitle": "JSON Schema Contract Audit",
+    "eventDescription": "Strict deterministic JSON extraction and Draft-07/2020-12 JSON Schema validation with exact JSON Pointer repair hints.",
+    "eventPriceUsd": 0.003
+  },
+  "full-guardrail-audit": {
+    "eventTitle": "Full Guardrail Pipeline Audit",
+    "eventDescription": "Atomic single-call gate combining prompt-injection scanning, PII/secret redaction, JSON Schema auditing, and MCP tool-definition poisoning checks.",
+    "eventPriceUsd": 0.005
+  }
+}
