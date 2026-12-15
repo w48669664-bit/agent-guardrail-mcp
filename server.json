@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.w48669664-bit/agent-guardrail-mcp",
+  "title": "AgentGuard MCP: Prompt Injection, PII & Schema Guardrail",
+  "description": "Deterministic prompt injection, MCP tool poisoning, checksum PII redaction & JSON Schema audit.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/tangible_flatfish/agent-guardrail-mcp",
+  "repository": {
+    "url": "https://github.com/w48669664-bit/agent-guardrail-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=tangible_flatfish/agent-guardrail-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token as Bearer token (Bearer <APIFY_TOKEN>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
